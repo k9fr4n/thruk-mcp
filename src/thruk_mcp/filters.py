@@ -248,9 +248,8 @@ def _validate_leaf(node: dict[str, Any], allowed_fields: frozenset[str]) -> None
             re.compile(value)
         except re.error as exc:
             raise FilterError(f"op='regex' invalid pattern {value!r}: {exc}") from exc
-    elif field not in _CV_FIELDS:
-        if not isinstance(value, (str, int, float)):
-            raise FilterError(f"op={op!r} requires a scalar value (string, integer, or float)")
+    elif field not in _CV_FIELDS and not isinstance(value, (str, int, float)):
+        raise FilterError(f"op={op!r} requires a scalar value (string, integer, or float)")
 
     if field in _CV_FIELDS:
         if not isinstance(value, dict) or "var" not in value:
